@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#3b0909;
+    --slate:#11151d;
+    --gold:#e0a52e;
+    --paper:#FAF9F6;
+    --card:#FFFFFF;
+    --ink:#1A1A2E;
+    --line:#E4E1D8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    padding:40px 16px;
+  }
+  .sheet{
+    max-width:960px;
+    margin:0 auto;
+    background:var(--card);
+    box-shadow:0 1px 3px rgba(0,0,0,0.08), 0 8px 24px rgba(22,33,62,0.06);
+    display:grid;
+    grid-template-columns:290px 1fr;
+    min-height:1100px;
+  }
+  /* ---------- SIDEBAR ---------- */
+  .side{
+    background:var(--navy);
+    color:#EDEDF2;
+    padding:44px 30px;
+  }
+  .side h1{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:30px;
+    font-weight:700;
+    line-height:1.15;
+    letter-spacing:0.2px;
+  }
+  .side .role{
+    font-size:13px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-top:8px;
+    font-weight:600;
+  }
+  .side-block{margin-top:34px;}
+  .side-block h2{
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,0.18);
+    padding-bottom:6px;
+  }
+  .contact-item{
+    font-size:13.5px;
+    color:#D8D9E4;
+    margin-bottom:8px;
+    word-break:break-word;
+  }
+  .contact-item span{
+    display:block;
+    font-size:11px;
+    color:#9A9BB5;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:2px;
+  }
+  .skill-row{margin-bottom:12px;}
+  .skill-row .name{font-size:13.5px;color:#EDEDF2;margin-bottom:5px;}
+  .bar{height:5px;background:rgba(255,255,255,0.15);border-radius:4px;overflow:hidden;}
+  .bar i{display:block;height:100%;background:var(--gold);border-radius:4px;}
+  .edu-item, .cert-item{margin-bottom:14px;}
+  .edu-item .school, .cert-item .name{font-size:13.5px;font-weight:600;color:#EDEDF2;}
+  .edu-item .meta, .cert-item .meta{font-size:12px;color:#9A9BB5;margin-top:2px;}
+  .langs span{
+    display:inline-block;font-size:12px;color:#D8D9E4;
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:20px;padding:4px 12px;margin:0 6px 6px 0;
+  }
+
+  /* ---------- MAIN ---------- */
+  .main{padding:44px 46px;}
+  .main h2.section{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:18px;
+    font-weight:600;
+    color:var(--navy);
+    margin-bottom:14px;
+    position:relative;
+    padding-left:16px;
+  }
+  .main h2.section::before{
+    content:"";
+    position:absolute;left:0;top:2px;bottom:2px;
+    width:4px;background:var(--gold);border-radius:2px;
+  }
+  .block{margin-bottom:30px;}
+  .summary{font-size:14.5px;color:var(--slate);}
+
+  .entry{margin-bottom:20px;padding-left:16px;position:relative;}
+  .entry::before{
+    content:"";position:absolute;left:0;top:6px;
+    width:8px;height:8px;border-radius:50%;
+    background:var(--navy);
+  }
+  .entry-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;}
+  .entry-head .title{font-size:15px;font-weight:600;color:var(--ink);}
+  .entry-head .date{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:0.4px;}
+  .entry .sub{font-size:13px;color:var(--slate);font-style:italic;margin-top:2px;}
+  .entry ul{margin:8px 0 0 18px;}
+  .entry ul li{font-size:13.5px;color:var(--slate);margin-bottom:5px;}
+
+  .tags span{
+    display:inline-block;font-size:12px;font-weight:500;
+    background:#F0EEE6;color:var(--navy);
+    border-radius:6px;padding:4px 10px;margin:2px 6px 2px 0;
+  }
+
+  .achieve li{font-size:13.5px;color:var(--slate);margin-bottom:7px;padding-left:16px;position:relative;}
+  .achieve li::before{content:"—";position:absolute;left:0;color:var(--gold);}
+
+  @media (max-width:760px){
+    .sheet{grid-template-columns:1fr;}
+    .side{padding:32px 24px;}
+    .main{padding:32px 24px;}
+  }
+
+  .edit-note{
+    max-width:960px;margin:0 auto 18px auto;
+    font-size:13px;color:#8a8a8a;text-align:center;
+  }
+</style>
+</head>
+<body>
+
+
+<div class="sheet">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <h1>Pooja sri N</h1>
+    <div class="role">Software Engineer &mdash; Fresher</div>
+
+    <div class="side-block">
+      <h2>Contact</h2>
+      <div class="contact-item"><span>Phone</span>+91 8056246435</div>
+      <div class="contact-item"><span>Email</span>poojasri5665@gmail.com</div>
+      <div class="contact-item"><span>Location</span>pollachi,TamilNadu</div>
+      <div class="contact-item"><span>LinkedIn</span>linkedin.com/in/poojasri-natrajan</div>
+      <div class="contact-item"><span>GitHub</span>github.com/poojasrinatrajan</div>
+    </div>
+
+    <div class="side-block">
+      <h2>Education</h2>
+      <div class="edu-item">
+        <div class="school">V.S.B College of engineering technical campus,coimbatore</div>
+        <div class="meta">B.E in Computer Science &amp; Engineering</div>
+        <div class="meta">2024 &ndash; 2028 &middot; CGPA: 8.73/10</div>
+      </div>
+      <div class="edu-item">
+        <div class="school">arokiamatha metric higher secondary school</div>
+        <div class="meta">Class XII &mdash; computer science, PCM &middot;81%</div>
+        <div class="meta">2022 &ndash; 2024</div>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <h2>Technical Skills</h2>
+      <div class="skill-row">
+        <div class="name">Java &amp; Python</div>
+        <div class="bar"><i style="width:85%"></i></div>
+      </div>
+      <div class="skill-row">
+        <div class="name">HTML, CSS &amp; JavaScript</div>
+        <div class="bar"><i style="width:90%"></i></div>
+      </div>
+      <div class="skill-row">
+        <div class="name">React.js</div>
+        <div class="bar"><i style="width:75%"></i></div>
+      </div>
+      <div class="skill-row">
+        <div class="name">SQL &amp; Database Design</div>
+        <div class="bar"><i style="width:70%"></i></div>
+      </div>
+      <div class="skill-row">
+        <div class="name">Git &amp; GitHub</div>
+        <div class="bar"><i style="width:80%"></i></div>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <h2>Certifications</h2>
+      <div class="cert-item">
+        <div class="name">Python for Data Science</div>
+        <div class="meta">Infosys &middot; [2024]</div>
+      </div>
+      <div class="cert-item">
+        <div class="name">Full-Stack Web Development</div>
+        <div class="meta">Unified Mentor &middot; [2024]</div>
+      </div>
+      <div class="cert-item">
+        <div class="name">Introduction to Cloud Computing</div>
+        <div class="meta">AWS Educate &middot; [2025]</div>
+      </div>
+    </div>
+
+    <div class="side-block">
+      <h2>Languages</h2>
+      <div class="langs">
+        <span>English</span><span>Tamil</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="main">
+
+    <div class="block">
+      <h2 class="section">Career Objective</h2>
+      <p class="summary">
+        Motivated and detail-oriented Computer Science graduate seeking an entry-level Software Engineer role
+        where I can apply my skills in full-stack development, data structures, and problem-solving to build
+        reliable, user-focused applications. Quick learner, comfortable working in a team, and eager to
+        contribute to real-world projects from day one.
+      </p>
+    </div>
+
+    <div class="block">
+      <h2 class="section">Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="title">library management system</div>
+          <div class="date">[Jan 2025]</div>
+        </div>
+        <div class="sub">Java, MySQL, Swing</div>
+        <ul>
+          <li>Built a desktop application to manage book issue/return, fine calculation, and member records for a college library.</li>
+          <li>Designed a normalized database schema handling 500+ book records with search and filter features.</li>
+          <li>Reduced manual record-keeping errors by replacing a paper-based register with a digital workflow.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="title">Personal Portfolio Website</div>
+          <div class="date">[Mar 2025]</div>
+        </div>
+        <div class="sub">HTML, CSS, JavaScript, React</div>
+        <ul>
+          <li>Designed and deployed a responsive personal portfolio showcasing projects, skills, and resume.</li>
+          <li>Implemented smooth scroll navigation, a contact form, and dark/light theme toggle.</li>
+          <li>Achieved a 95+ Lighthouse performance score through image optimization and lazy loading.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="title">Expense Tracker Web App</div>
+          <div class="date">[Jul 2025]</div>
+        </div>
+        <div class="sub">React, Node.js, Express, MongoDB</div>
+        <ul>
+          <li>Developed a full-stack expense tracker allowing users to add, categorize, and visualize monthly spending.</li>
+          <li>Built REST APIs for CRUD operations and integrated JWT-based user authentication.</li>
+          <li>Added chart-based analytics using Chart.js to help users identify spending trends.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="section">Internship Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="title">Software Development Intern &mdash; Novitech R&D pvt.ltd.</div>
+          <div class="date">May 2026 &ndash; Jul 2026</div>
+        </div>
+        <div class="sub">[City] &middot; Remote/On-site</div>
+        <ul>
+          <li>Assisted in developing and testing REST API endpoints for an internal admin dashboard using Node.js.</li>
+          <li>Fixed 15+ front-end bugs and improved page load time by optimizing component rendering in React.</li>
+          <li>Collaborated with a team of 4 using Git and Agile sprint reviews to deliver features on schedule.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="section">Achievements</h2>
+      <ul class="achieve">
+        
+        <li>Solved 150+ problems on LeetCode, focused on data structures and algorithms.</li>
+        <li>participated in paper presentaton in the topic of Big Data Analytics conducted by Anna University regional campus,coimbatore.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h2 class="section">Areas of Interest</h2>
+      <div class="tags">
+        <span>Full-Stack Development</span>
+        <span>Data Structures &amp; Algorithms</span>
+        <span>Cloud Computing</span>
+        <span>UI/UX Design</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
